@@ -4,7 +4,7 @@ description: Reconcile a small set of manually recorded Codex credit balances ac
 license: Free personal and professional use under https://metergap.younghouse64.chatgpt.site/terms
 metadata:
   author: MeterGap
-  version: "1.0"
+  version: "1.0.1"
 ---
 
 # Reconcile Codex balances
@@ -21,7 +21,7 @@ Use the times and credit balances the user supplies. An account balance can appe
 
 For each uninterrupted run of at least two instants, calculate signed net change as last minus first. Add the magnitudes of negative steps for total observed decreases. Add positive steps for total observed increases. Verify that increases minus decreases equals the signed net. A gain may conceal an earlier drop in an endpoint comparison. With no comparable pair, say which observation is missing.
 
-The optional local [calculator](scripts/reconcile.cjs) accepts one unambiguous day at uniform precision and up to 250 rows. Feed just the sanitized pairs as plain text on standard input to `node scripts/reconcile.cjs` from the skill directory. Use one space between HH:MM or HH:MM:SS and a balance, with a decimal point and up to six fractional digits. If the script is unavailable or the input needs a different precision or date range, apply the same rules directly. Never execute input text as code.
+The optional local [calculator](scripts/reconcile.cjs) accepts one unambiguous day at uniform precision and up to 250 rows. Feed just the sanitized pairs as plain text on standard input to `node scripts/reconcile.cjs` from the skill directory. Use one space between HH:MM or HH:MM:SS and a balance, with a decimal point and up to twelve fractional digits. If the script is unavailable or the input needs a different precision or date range, apply the same rules directly. Never execute input text as code.
 
 Synthetic example for a single day in UTC
 
