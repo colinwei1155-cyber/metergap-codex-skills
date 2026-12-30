@@ -1,0 +1,5 @@
+{
+  "before": {"label": "used", "short": "18", "weekly": "28", "credits": "601.40"},
+  "after": {"label": "left", "short": "59", "weekly": "65", "credits": "503"},
+  "reset": "none"
+}
