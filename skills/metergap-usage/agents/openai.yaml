@@ -1,0 +1,4 @@
+interface:
+  display_name: "MeterGap Usage Check"
+  short_description: "Compare Codex allowances and credit balances"
+  default_prompt: "Use $metergap-usage to compare my before and after readings, keeping resets and credits separate."
