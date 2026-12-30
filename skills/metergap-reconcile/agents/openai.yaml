@@ -1,0 +1,4 @@
+interface:
+  display_name: "MeterGap Credit Check"
+  short_description: "Reconcile overlapping Codex credit balance readings"
+  default_prompt: "Use $metergap-reconcile to check these Codex balances for duplicate and conflicting readings."
