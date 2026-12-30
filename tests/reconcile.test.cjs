@@ -16,15 +16,18 @@ test('all conflicting values are excluded and neither interval crosses the confl
  a.equal(y.singles,2);a.equal(y.runs.length,0);
  a.equal(R('00:00 1\n00:00 2').usable,0);
 });
-test('zeros, signed balances, seconds and six places are preserved exactly',()=>{
+test('zeros, signed balances, seconds and up to twelve decimal places are preserved exactly',()=>{
  const z=R('00:00:00 0\r\n00:00:01 -0.000001\r\n00:01:07 +4.000001\n00:02:01 4.000001');
  a.equal(z.runs[0].net,'+4.000001');a.equal(z.runs[0].decreases,'0.000001');
  a.equal(z.runs[0].increases,'4.000002');a.equal(z.rows[3].step,'0.00');
  a.equal(R('10:01 999999999999.999999\n10:02 -999999999999.999999').runs[0].net,'-1999999999999.999998');
+ a.equal(R('00:00 412.7654321\n00:01 412.7654320').runs[0].net,'-0.0000001');
+ a.equal(R('00:00 999999999999.123456789011\n00:01 999999999999.123456789012').runs[0].net,'+0.000000000001');
+ a.equal(R('00:00 1.000000000001\n00:00 1.000000000002\n00:01 2').conflicts.length,1);
  a.equal(R('00:00 -0\n00:00 +0\n00:01 2').duplicates,1);
 });
 test('input limits and malformed data fail closed and never echo an invalid entry',()=>{
- for(const bad of ['',' \n','09:60 0','24:00 0','09:33 2.1234567','09:33 2%','10:00 NaN','10:00 1e9','10:00 12,30','10:00 2\n10:01:01 2','10:00 1 \n10:02 2 private-name','{}','09:33 2\n'.repeat(251),'a'.repeat(16385)]){
+ for(const bad of ['',' \n','09:60 0','24:00 0','09:33 2.1234567890123','09:33 2%','10:00 NaN','10:00 1e9','10:00 12,30','10:00 2\n10:01:01 2','10:00 1 \n10:02 2 private-name','{}','09:33 2\n'.repeat(251),'a'.repeat(16385)]){
   a.throws(()=>R(bad),e=>!e.message.includes('private-name'));
  }
  a.equal(R('00:00 0\n'.repeat(250)).duplicates,249);

@@ -27,7 +27,7 @@ test('a rise is flagged and percentages are never priced',()=>{
   a.equal(r.weekly,null);a.equal(r.credits,null);
 });
 test('precise balance changes do not need percentage readings',()=>{
-  for(const [x,y,delta] of [['0','0','0.00'],['0.1','0.3','+0.20'],['999999999999.999999','0','-999999999999.999999'],['0','0.000001','+0.000001']]){
+  for(const [x,y,delta] of [['0','0','0.00'],['0.1','0.3','+0.20'],['999999999999.999999','0','-999999999999.999999'],['0','0.000001','+0.000001'],['412.7654321','412.7654320','-0.0000001'],['999999999999.123456789011','999999999999.123456789012','+0.000000000001']]){
     a.equal(compare({before:{credits:x},after:{credits:y}}).credits.net,delta);
   }
 });
@@ -38,6 +38,7 @@ test('all label pairs across the endpoints are equivalent',()=>{
   }
 });
 test('invalid values, unsupported labels, extra properties and incomplete pairs are rejected',()=>{
+  a.throws(()=>compare({before:{credits:'0.1234567890123'},after:{credits:'0'}}));
   for(const value of [true,null,1,{},'NaN','-1','100.01','1.234','1e5','10%','0x68','1; echo','1,2',''])a.throws(()=>compare({...mixed,before:{...mixed.before,short:value}}));
   for(const data of [{},[],null,{before:{},after:{}},{...mixed,reset:'maybe'},{...mixed,before:{label:'used'}},{...mixed,after:{...mixed.after,label:'other'}},{...mixed,notes:'unnecessary'}])a.throws(()=>compare(data));
 });
