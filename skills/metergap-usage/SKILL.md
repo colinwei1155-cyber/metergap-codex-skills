@@ -4,7 +4,7 @@ description: Compare two manually supplied Codex five-hour and weekly allowance 
 license: Free personal and professional use under https://metergap.younghouse64.chatgpt.site/terms
 metadata:
   author: MeterGap
-  version: "1.0"
+  version: "1.0.1"
 ---
 
 # Compare Codex usage readings
@@ -35,7 +35,7 @@ Use the bundled [script](scripts/usage.cjs) with Node.js 20 or later. Pass one J
 }
 ```
 
-Each supplied field needs two values. Omit any missing pair. Use plain nonnegative decimal strings without a percent sign, with up to two decimals for percentages or six for credits. The reset choices are `none`, `short`, `weekly`, `both`, and `unknown`. An omitted reset is unknown. If the helper cannot represent a reading, use the manual rules or flag the ambiguity.
+Each supplied field needs two values. Omit any missing pair. Use plain nonnegative decimal strings without a percent sign, with up to two decimals for percentages or twelve for credits. The reset choices are `none`, `short`, `weekly`, `both`, and `unknown`. An omitted reset is unknown. If the helper cannot represent a reading, use the manual rules or flag the ambiguity.
 
 Return a short table of the original readings, normalized remaining allowances and comparable changes. Explain missing or reset values in the user's language. For three or more numeric balances use the separate metergap-reconcile skill when available. Do not send a support request, make a purchase or open links for the user.
 
