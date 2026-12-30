@@ -6,19 +6,19 @@ const fields=['short','weekly','credits'];
 const partitions=['none','short','weekly','both','unknown'];
 const isRecord=value=>value && typeof value==='object' && !Array.isArray(value);
 const safeKeys=(o,keys)=>isRecord(o) && Object.keys(o).every(k=>keys.includes(k));
-const SCALE=1000000n;
+const SCALE=1000000000000n;
 function parse(s,pct){
-  if(typeof s!=='string'||!(pct?/^\d{1,3}(?:\.\d{1,2})?$/:/^\d{1,12}(?:\.\d{1,6})?$/).test(s)){
-    throw Error(pct?'Give percentages as decimal strings with up to two decimals.':'Give credits as a decimal string with at most 12 whole digits and six decimals.');
+  if(typeof s!=='string'||!(pct?/^\d{1,3}(?:\.\d{1,2})?$/:/^\d{1,12}(?:\.\d{1,12})?$/).test(s)){
+    throw Error(pct?'Give percentages as decimal strings with up to two decimals.':'Give credits as a decimal string with at most 12 whole digits and 12 decimals.');
   }
   const [whole,fraction='']=s.split('.');
-  const units=BigInt(whole)*SCALE+BigInt(fraction.padEnd(6,'0'));
+  const units=BigInt(whole)*SCALE+BigInt(fraction.padEnd(12,'0'));
   if(pct && units>100n*SCALE)throw Error('Percentages must be between zero and 100.');
   return units;
 }
 function format(n,pct=false,delta=false){
   const value=n<0n?-n:n;
-  const fraction=String(value%SCALE).padStart(6,'0').replace(/0+$/,'').padEnd(pct?0:2,'0');
+  const fraction=String(value%SCALE).padStart(12,'0').replace(/0+$/,'').padEnd(pct?0:2,'0');
   return (n<0n?'-':delta&&n>0n?'+':'')+String(value/SCALE)+(fraction?'.'+fraction:'');
 }
 function compare(data){
